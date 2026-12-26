@@ -1,0 +1,6 @@
+minimumReleaseAgeExclude:
+    - '@xgrids-sdk/*'
+# pnpm 11+ blocks dependency build scripts by default; @parcel/watcher is only an optional speed-up for sass and is not needed.
+allowBuilds:
+    '@parcel/watcher': false
+

@@ -1,0 +1,96 @@
+<!--
+    Viewer UI template. Structure and features:
+    two button groups at the bottom right (camera modes; settings / controls / fullscreen), the settings panel pops up above the buttons,
+    and the controls panel lists the controls of the current mode and the global hotkeys.
+    createUi parses this into .lv-ui. No ids are used here, so one page can hold several viewers.
+    All class names have the lv- prefix; ui.ts finds elements by [data-lv="name"]. Icons are in icons.ts.
+-->
+<div class="lv-poster" data-lv="poster" hidden></div>
+
+<div class="lv-joystick" data-lv="joystick" hidden>
+    <div class="lv-joystick__knob" data-lv="joystickKnob"></div>
+</div>
+
+<div class="lv-chrome" data-lv="chrome">
+    <!-- Camera tour: timeline + play / pause, hidden when there is no route -->
+    <div class="lv-timeline" data-lv="timeline" hidden>
+        <div class="lv-timeline__line"></div>
+        <div class="lv-timeline__handle" data-lv="timelineHandle"></div>
+        <div class="lv-timeline__time" data-lv="timelineTime" hidden></div>
+    </div>
+    <div class="lv-buttons lv-buttons--left" data-lv="playback" hidden>
+        <div class="lv-buttonGroup">
+            <button class="lv-button" type="button" data-lv="playButton"><i class="lv-icon" data-lv="playIcon"></i></button>
+        </div>
+    </div>
+    <div class="lv-buttons">
+        <div class="lv-buttonGroup lv-buttonGroup--segmented" data-lv="cameraGroup">
+            <button class="lv-button" type="button" data-lv="mode-pivot" data-mode="pivot"><i class="lv-icon" data-lv="icon-pivot"></i></button>
+            <button class="lv-button" type="button" data-lv="mode-first-person" data-mode="first-person">
+                <i class="lv-icon" data-lv="icon-first-person"></i>
+            </button>
+            <button class="lv-button" type="button" data-lv="mode-walk" data-mode="walk"><i class="lv-icon" data-lv="icon-walk"></i></button>
+        </div>
+        <div class="lv-buttonGroup">
+            <button class="lv-button" type="button" data-lv="settingsButton"><i class="lv-icon" data-lv="settingsIcon"></i></button>
+            <button class="lv-button" type="button" data-lv="controlsButton"><i class="lv-icon" data-lv="controlsIcon"></i></button>
+            <button class="lv-button" type="button" data-lv="fullscreenButton"><i class="lv-icon" data-lv="fullscreenIcon"></i></button>
+        </div>
+    </div>
+
+    <!-- Settings: quality, collision, gaming controls, language, then frame / reset -->
+    <div class="lv-panel lv-settings" data-lv="settingsPanel" role="dialog" hidden>
+        <div class="lv-settings__group">
+            <div class="lv-settings__row">
+                <span data-lv="qualityLabel"></span>
+                <span class="lv-settings__value" data-lv="qualityValue"></span>
+            </div>
+            <div class="lv-settings__row">
+                <div class="lv-quality" data-lv="qualityTrack" role="slider" tabindex="0">
+                    <div class="lv-quality__rail" data-lv="qualityRail">
+                        <div class="lv-quality__thumb" data-lv="qualityThumb"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="lv-settings__row" data-lv="collisionRow">
+                <span data-lv="collisionLabel"></span>
+                <button class="lv-toggle" type="button" role="switch" data-lv="collisionToggle"><span class="lv-toggle__thumb"></span></button>
+            </div>
+        </div>
+        <div class="lv-settings__group">
+            <div class="lv-settings__row" data-lv="shRow">
+                <span data-lv="shLabel"></span>
+                <button class="lv-toggle" type="button" role="switch" data-lv="shToggle"><span class="lv-toggle__thumb"></span></button>
+            </div>
+            <div class="lv-settings__row">
+                <span data-lv="languageLabel"></span>
+                <div class="lv-segmented" data-lv="languageChoices" role="radiogroup"></div>
+            </div>
+            <div class="lv-settings__row lv-settings__row--buttons">
+                <button class="lv-textButton" type="button" data-lv="frameButton"></button>
+                <button class="lv-textButton" type="button" data-lv="resetButton"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controls: the controls of the current camera mode; on desktop there is also a page of global hotkeys -->
+    <div class="lv-panel lv-controls" data-lv="controlsPanel" role="dialog" hidden>
+        <div class="lv-controls__rows" data-lv="controlsRows"></div>
+        <div class="lv-controls__footer">
+            <div class="lv-controls__tabs" data-lv="controlsTabs">
+                <button class="lv-controls__tab" type="button" data-lv="controlsCameraTab">
+                    <i class="lv-icon" data-lv="controlsCameraIcon"></i>
+                    <span data-lv="controlsCameraLabel"></span>
+                </button>
+                <button class="lv-controls__tab" type="button" data-lv="controlsGlobalTab">
+                    <i class="lv-icon" data-lv="controlsGlobalIcon"></i>
+                    <span data-lv="controlsGlobalLabel"></span>
+                </button>
+            </div>
+            <span class="lv-controls__title" data-lv="controlsTitle"></span>
+            <button class="lv-panelClose" type="button" data-lv="controlsClose"><i class="lv-icon" data-lv="controlsCloseIcon"></i></button>
+        </div>
+    </div>
+</div>
+
+<div class="lv-tooltip" data-lv="tooltip" hidden></div>

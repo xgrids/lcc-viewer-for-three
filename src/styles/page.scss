@@ -1,0 +1,14 @@
+// Full-page styles for the standalone page (index.html). Not included when embedded as a library, so the host page is unaffected.
+html,
+body,
+#app {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+}
+
+body {
+    overscroll-behavior: none;
+}

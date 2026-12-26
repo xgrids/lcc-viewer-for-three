@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+pnpm run check || exit 1
+pnpm run lint || exit 1
+pnpm run test || exit 1

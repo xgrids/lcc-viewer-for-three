@@ -1,0 +1,63 @@
+{
+    "name": "lccviewer",
+    "version": "0.0.1",
+    "private": true,
+    "type": "module",
+    "license": "MIT",
+    "description": "Lightweight web viewer for LCC 3D Gaussian splatting scenes",
+    "module": "./dist-lib/lccviewer.js",
+    "types": "./dist-lib/types/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist-lib/types/index.d.ts",
+            "import": "./dist-lib/lccviewer.js"
+        },
+        "./style.css": "./dist-lib/lccviewer.css"
+    },
+    "files": [
+        "dist-lib"
+    ],
+    "sideEffects": [
+        "*.css",
+        "*.scss"
+    ],
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json",
+        "preview": "vite preview",
+        "check": "tsc --noEmit",
+        "test": "vitest run",
+        "lint": "oxlint",
+        "format": "oxfmt --write src/",
+        "prepare": "husky",
+        "commitlint": "commitlint"
+    },
+    "peerDependencies": {
+        "three": ">=0.184.0",
+        "@xgrids-sdk/lcc-sdk-three": ">=0.6.8"
+    },
+    "dependencies": {
+        "@xgrids-sdk/lcc-sdk-three": "^0.6.8",
+        "three": "^0.184.0"
+    },
+    "devDependencies": {
+        "@commitlint/cli": "^20.5.3",
+        "@commitlint/config-conventional": "^20.5.3",
+        "@types/node": "^26.0.0",
+        "@types/three": "^0.184.0",
+        "happy-dom": "^20.14.6",
+        "husky": "^9.1.7",
+        "oxfmt": "^0.46.0",
+        "oxlint": "^1.0.0",
+        "sass": "^1.108.2",
+        "typescript": "^5.9.3",
+        "vite": "^8.3.0",
+        "vitest": "^5.0.5"
+    },
+    "engines": {
+        "node": ">=26.0.0",
+        "pnpm": ">=12.0.0"
+    },
+    "packageManager": "pnpm@12.25.1"
+}
